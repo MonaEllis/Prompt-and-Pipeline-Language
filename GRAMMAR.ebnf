@@ -1,0 +1,19 @@
+(* Prompt and Pipeline Language (PPL): typed LLM workflows *)
+program    = { type_decl | step_decl } , workflow ;
+type_decl  = "type" , NAME , "{" , field , { "," , field } , [ "," ] , "}" ;
+field      = NAME , ":" , ( NAME | enum ) ;
+enum       = STRING , "|" , STRING , { "|" , STRING } ;
+step_decl  = "step" , NAME , "(" , [ param , { "," , param } ] , ")" , "->" , NAME , [ "retry" , INT ] ;
+param      = NAME , ":" , NAME ;
+workflow   = "workflow" , NAME , "(" , [ param , { "," , param } ] , ")" , block ;
+block      = "{" , stmt , { stmt } , "}" ;
+stmt       = NAME , "=" , call
+           | "if" , cond , block , [ "else" , block ] ;
+call       = NAME , "(" , [ expr , { "," , expr } ] , ")" ;
+cond       = ref , cmp_op , literal ;
+expr       = ref | literal ;
+ref        = NAME , { "." , NAME } ;
+literal    = STRING | INT ;
+cmp_op     = "==" | "!=" | "<" | ">" | "<=" | ">=" ;
+(* NAME = letter|_ then letters/digits/_ ; STRING = "..." ; INT = optional - then digits ; # starts a comment *)
+(* Primitive types: Text, Int, Float, Bool *)
