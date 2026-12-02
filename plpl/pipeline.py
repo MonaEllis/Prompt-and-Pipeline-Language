@@ -102,12 +102,18 @@ def strip_fences(text):
     return re.sub(r"^```[a-z]*\n|\n```\s*$", "", text.strip())
 
 
+OFFSET = CATALOG.count("\n") + 1
+
+
 def verify_text(workflow_text):
     try:
         prog = parse(CATALOG + "\n" + strip_fences(workflow_text))
     except ParseError as e:
-        return None, [Diagnostic(phase="syntax", error_code="S001", message=e.message, hint=e.hint, line=e.line)]
-    return prog, analyze(prog)
+        return None, [Diagnostic(phase="syntax", error_code="S001", message=e.message, hint=e.hint, line=max(e.line - OFFSET, 0))]
+    diags = analyze(prog)
+    for d in diags:
+        d.line = max(d.line - OFFSET, 0) if d.line else 0
+    return prog, diags
 
 
 def verify_json(text):

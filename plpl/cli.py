@@ -4,6 +4,7 @@ from .parser import parse, ParseError
 from .analyzer import analyze, Diagnostic
 from .graph import to_dot, render_png
 from .interp import execute
+from .pretty import tree
 from .pipeline import CATALOG, generate_verified
 from .llm import GeminiLLM, ScriptedLLM
 
@@ -42,7 +43,8 @@ def check_source(src):
 
 def cmd_parse(a):
     try:
-        print(parse(load(a.file)).model_dump_json(indent=2, exclude_defaults=False))
+        prog = parse(load(a.file))
+        print(prog.model_dump_json(indent=2) if a.json else tree(prog))
     except ParseError as e:
         print(f"SYNTAX ERROR line {e.line - OFFSET[0]}, col {e.col}: {e.message}\n  hint: {e.hint}")
         return 1
@@ -107,6 +109,8 @@ def main(argv=None):
     for name, fn in (("parse", cmd_parse), ("check", cmd_check), ("run", cmd_run)):
         s = sub.add_parser(name)
         s.add_argument("file")
+        if name == "parse":
+            s.add_argument("--json", action="store_true", help="print the full raw AST as JSON")
         if name == "run":
             s.add_argument("--live", action="store_true", help="call Gemini for each step")
             s.add_argument("--negative", action="store_true", help="dry-run: force negative sentiment")
