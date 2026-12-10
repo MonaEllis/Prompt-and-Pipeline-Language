@@ -1,0 +1,32 @@
+{
+  "extraction": {
+    "runs": 20,
+    "completed": 20,
+    "schema_calls": 48,
+    "first_try_valid": 48,
+    "failed_first": 0,
+    "recovered": 0,
+    "tokens": 5873,
+    "retry_tokens": 0
+  },
+  "classification": {
+    "runs": 20,
+    "completed": 20,
+    "schema_calls": 40,
+    "first_try_valid": 40,
+    "failed_first": 0,
+    "recovered": 0,
+    "tokens": 5407,
+    "retry_tokens": 0
+  },
+  "summarize_critique": {
+    "runs": 20,
+    "completed": 20,
+    "schema_calls": 40,
+    "first_try_valid": 40,
+    "failed_first": 0,
+    "recovered": 0,
+    "tokens": 7692,
+    "retry_tokens": 0
+  }
+}
